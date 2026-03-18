@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Gradient Generator — Create Beautiful Gradients Instantly</title>
+    <meta name="description" content="Free CSS gradient generator. Create stunning linear, radial, and conic gradients with a visual editor. Copy production-ready CSS code instantly. No signup required.">
+    <meta name="keywords" content="CSS gradient generator, gradient maker, CSS gradient tool, linear gradient, radial gradient, conic gradient, gradient CSS code, color gradient, background gradient, CSS gradient editor">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="GradientCSS.tools">
+    <link rel="canonical" href="https://ismailzahid1995.github.io/css-gradient-generator/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="CSS Gradient Generator — Create Beautiful Gradients Instantly">
+    <meta property="og:description" content="Free visual CSS gradient generator. Create linear, radial, and conic gradients. Copy production-ready CSS code instantly.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ismailzahid1995.github.io/css-gradient-generator/">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CSS Gradient Generator — Free Online Tool">
+    <meta name="twitter:description" content="Create stunning CSS gradients visually. Copy production-ready code instantly.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #09090b;
+            --bg-secondary: #111114;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.06);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8b9e;
+            --text-muted: #5a5a6e;
+            --accent: #8b5cf6;
+            --accent-dim: rgba(139, 92, 246, 0.15);
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-pink: #ec4899;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 25% 15%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 75% 85%, rgba(236, 72, 153, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+        /* ── Tip Banner ── */
+        .tip-banner {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.06));
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+            font-size: 0.85rem; color: var(--text-secondary);
+            transition: border-color var(--transition);
+        }
+
+        .tip-banner:hover { border-color: rgba(139, 92, 246, 0.3); }
+        .tip-banner .heart { font-size: 1.2rem; flex-shrink: 0; animation: pulse-heart 2s ease-in-out infinite; }
+        @keyframes pulse-heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .tip-banner .tip-text { flex: 1; min-width: 200px; }
+        .tip-banner .tip-text strong { color: var(--text-primary); font-weight: 600; }
+
+        .wallet-address-box {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-color);
+            border-radius: var(--radius-xs); padding: 6px 12px;
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan);
+            cursor: pointer; transition: all var(--transition); word-break: break-all;
+        }
+
+        .wallet-address-box:hover { border-color: var(--accent-cyan); background: rgba(6, 182, 212, 0.05); }
+        .wallet-address-box .copy-icon { flex-shrink: 0; width: 14px; height: 14px; opacity: 0.6; }
+
+        .chains-badge { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+        .chains-badge span { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+        .chain-eth { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .chain-arb { background: rgba(59, 130, 246, 0.12); color: #93c5fd; }
+        .chain-base { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
+        .chain-bsc { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+        /* ── Header ── */
+        .app-header { text-align: center; padding: 44px 0 28px; }
+
+        .logo-mark {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 64px; height: 64px; border-radius: 18px;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+            margin-bottom: 20px; font-size: 28px;
+            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.3);
+        }
+
+        .app-header h1 {
+            font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .app-header .tagline { color: var(--text-secondary); font-size: 1rem; font-weight: 300; }
+
+        /* ── Layout ── */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            backdrop-filter: blur(12px);
+        }
+
+        /* ── Preview ── */
+        .preview-area {
+            display: flex; flex-direction: column; gap: 16px;
+        }
+
+        #gradient-preview {
+            width: 100%; min-height: 340px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            cursor: crosshair;
+            position: relative;
+        }
+
+        .fullscreen-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px; padding: 8px; cursor: pointer; color: #fff;
+            opacity: 0; transition: opacity var(--transition);
+        }
+
+        #gradient-preview:hover .fullscreen-btn { opacity: 1; }
+
+        .code-output-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.2);
+        }
+
+        .code-header span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+
+        .copy-btn {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 5px 12px; border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: transparent; color: var(--text-muted);
+            font-size: 0.72rem; font-family: var(--font-sans);
+            cursor: pointer; transition: all var(--transition);
+        }
+
+        .copy-btn:hover { color: var(--text-primary); border-color: rgba(255,255,255,0.15); }
+        .copy-btn.copied { color: var(--accent-green); border-color: rgba(16, 185, 129, 0.3); }
+
+        #css-code {
+            padding: 16px;
+            font-family: var(--font-mono); font-size: 0.82rem;
+            line-height: 1.8; color: var(--text-primary);
+            white-space: pre-wrap; word-break: break-all;
+        }
+
+        .css-prop { color: #7dd3fc; }
+        .css-val { color: #86efac; }
+        .css-func { color: #fbbf24; }
+
+        /* ── Controls Panel ── */
+        .controls-panel { display: flex; flex-direction: column; gap: 20px; }
+
+        .control-section { display: flex; flex-direction: column; gap: 10px; }
+
+        .control-section-title {
+            font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.06em; color: var(--text-muted);
+        }
+
+        /* Gradient Type Tabs */
+        .type-tabs {
+            display: flex; gap: 4px;
+            background: rgba(0,0,0,0.3); border-radius: 8px; padding: 4px;
+        }
+
+        .type-tab {
+            flex: 1; padding: 8px 12px; border: none;
+            border-radius: 6px; background: transparent;
+            color: var(--text-secondary); font-family: var(--font-sans);
+            font-size: 0.78rem; font-weight: 500; cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .type-tab:hover { color: var(--text-primary); }
+
+        .type-tab.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+            color: #fff; box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Direction Control */
+        .direction-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+        }
+
+        .direction-btn {
+            padding: 8px; border: 1px solid var(--border-color);
+            border-radius: 6px; background: transparent;
+            color: var(--text-secondary); font-size: 0.75rem; cursor: pointer;
+            transition: all var(--transition); text-align: center;
+        }
+
+        .direction-btn:hover { border-color: rgba(255,255,255,0.12); color: var(--text-primary); }
+
+        .direction-btn.active {
+            background: var(--accent-dim); border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .angle-input-row {
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .angle-input-row input[type="range"] {
+            flex: 1; -webkit-appearance: none; appearance: none;
+            height: 4px; border-radius: 2px;
+            background: rgba(255,255,255,0.1);
+            outline: none;
+        }
+
+        .angle-input-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 16px; height: 16px;
+            border-radius: 50%; background: var(--accent);
+            cursor: pointer; box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
+        }
+
+        .angle-value {
+            font-family: var(--font-mono); font-size: 0.82rem;
+            color: var(--accent); min-width: 42px; text-align: right;
+        }
+
+        /* Color Stops */
+        .color-stops-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .color-stop-row {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 12px;
+            background: rgba(0,0,0,0.2); border: 1px solid var(--border-color);
+            border-radius: 8px; transition: border-color var(--transition);
+        }
+
+        .color-stop-row:hover { border-color: rgba(255,255,255,0.1); }
+
+        .color-swatch {
+            width: 32px; height: 32px; border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.1);
+            cursor: pointer; overflow: hidden; flex-shrink: 0;
+            position: relative;
+        }
+
+        .color-swatch input[type="color"] {
+            position: absolute; top: -8px; left: -8px;
+            width: 48px; height: 48px;
+            border: none; cursor: pointer;
+        }
+
+        .color-hex {
+            font-family: var(--font-mono); font-size: 0.78rem;
+            color: var(--text-primary); flex: 1; min-width: 0;
+            background: transparent; border: none; outline: none;
+            padding: 4px;
+        }
+
+        .stop-position {
+            display: flex; align-items: center; gap: 4px;
+        }
+
+        .stop-position input {
+            width: 42px; padding: 4px 6px;
+            background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);
+            border-radius: 4px; color: var(--text-primary);
+            font-family: var(--font-mono); font-size: 0.75rem;
+            text-align: center; outline: none;
+        }
+
+        .stop-position input:focus { border-color: var(--accent); }
+
+        .stop-position span { font-size: 0.72rem; color: var(--text-muted); }
+
+        .remove-stop {
+            width: 24px; height: 24px; border-radius: 6px;
+            border: 1px solid rgba(239, 68, 68, 0.2); background: transparent;
+            color: #f87171; cursor: pointer; font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all var(--transition); flex-shrink: 0;
+        }
+
+        .remove-stop:hover { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.4); }
+
+        .add-stop-btn {
+            padding: 10px; border: 1px dashed rgba(255,255,255,0.1);
+            border-radius: 8px; background: transparent;
+            color: var(--text-muted); font-family: var(--font-sans);
+            font-size: 0.78rem; cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .add-stop-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Presets */
+        .presets-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+        }
+
+        .preset-swatch {
+            height: 36px; border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer; transition: all var(--transition);
+        }
+
+        .preset-swatch:hover { border-color: rgba(255,255,255,0.3); transform: scale(1.05); }
+
+        /* Actions */
+        .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 16px; border-radius: var(--radius-xs);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card); color: var(--text-secondary);
+            font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
+            cursor: pointer; transition: all var(--transition);
+        }
+
+        .btn:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); color: var(--text-primary); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+            border-color: transparent; color: #fff; font-weight: 600;
+        }
+
+        .btn-primary:hover { opacity: 0.9; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3); }
+
+        /* ── Footer ── */
+        .app-footer {
+            text-align: center; padding: 36px 0; color: var(--text-muted); font-size: 0.8rem;
+        }
+
+        .app-footer a { color: var(--accent); text-decoration: none; }
+        .app-footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 800px) {
+            .main-layout { grid-template-columns: 1fr; }
+            #gradient-preview { min-height: 220px; }
+            .presets-grid { grid-template-columns: repeat(5, 1fr); }
+            .app-header h1 { font-size: 1.5rem; }
+            .container { padding: 0 14px; }
+            .glass-card { padding: 18px; }
+        }
+
+        /* Radial shape selector */
+        .shape-row {
+            display: flex; gap: 4px;
+        }
+
+        .shape-btn {
+            flex: 1; padding: 7px 10px; border: 1px solid var(--border-color);
+            border-radius: 6px; background: transparent;
+            color: var(--text-secondary); font-size: 0.75rem;
+            font-family: var(--font-sans); cursor: pointer;
+            transition: all var(--transition); text-align: center;
+        }
+
+        .shape-btn:hover { border-color: rgba(255,255,255,0.12); color: var(--text-primary); }
+
+        .shape-btn.active {
+            background: var(--accent-dim); border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .radial-controls, .conic-controls { display: none; }
+        .radial-controls.visible, .conic-controls.visible { display: flex; flex-direction: column; gap: 10px; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+        /* Gradient bar */
+        .gradient-bar {
+            width: 100%; height: 24px;
+            border-radius: 6px; border: 1px solid var(--border-color);
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Top Tip Banner -->
+    <div class="tip-banner" style="margin-top: 20px;">
+        <span class="heart">💜</span>
+        <span class="tip-text">
+            <strong>If this free tool saved you time, consider sending a tip!</strong><br>
+            <span class="chains-badge" style="margin-top:4px; display:inline-flex;">
+                <span class="chain-eth">ETH</span><span class="chain-arb">Arbitrum</span><span class="chain-base">Base</span><span class="chain-bsc">BSC</span>
+            </span>
+        </span>
+        <span class="wallet-address-box" onclick="copyWallet(this)" title="Click to copy">
+            0xf3498021B142B1299Ce5eF8D7325eEc26832B2B4
+            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </span>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="logo-mark">🎨</div>
+        <h1>CSS Gradient Generator</h1>
+        <p class="tagline">Create beautiful gradients visually — copy production-ready CSS</p>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+        <!-- Left: Preview + Code -->
+        <div class="preview-area">
+            <div id="gradient-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            </div>
+
+            <div class="gradient-bar" id="gradient-bar"></div>
+
+            <div class="code-output-box">
+                <div class="code-header">
+                    <span>CSS Code</span>
+                    <button class="copy-btn" id="copy-css-btn" onclick="copyCSSCode()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                        Copy CSS
+                    </button>
+                </div>
+                <div id="css-code"></div>
+            </div>
+        </div>
+
+        <!-- Right: Controls -->
+        <div class="glass-card controls-panel">
+
+            <!-- Gradient Type -->
+            <div class="control-section">
+                <div class="control-section-title">Type</div>
+                <div class="type-tabs">
+                    <button class="type-tab active" onclick="setType('linear')">Linear</button>
+                    <button class="type-tab" onclick="setType('radial')">Radial</button>
+                    <button class="type-tab" onclick="setType('conic')">Conic</button>
+                </div>
+            </div>
+
+            <!-- Direction (Linear) -->
+            <div class="control-section" id="linear-controls">
+                <div class="control-section-title">Direction</div>
+                <div class="direction-grid">
+                    <button class="direction-btn" onclick="setDirection('to top')" data-dir="to top">↑</button>
+                    <button class="direction-btn" onclick="setDirection('to top right')" data-dir="to top right">↗</button>
+                    <button class="direction-btn" onclick="setDirection('to right')" data-dir="to right">→</button>
+                    <button class="direction-btn" onclick="setDirection('to bottom right')" data-dir="to bottom right">↘</button>
+                    <button class="direction-btn" onclick="setDirection('to bottom')" data-dir="to bottom">↓</button>
+                    <button class="direction-btn" onclick="setDirection('to bottom left')" data-dir="to bottom left">↙</button>
+                    <button class="direction-btn" onclick="setDirection('to left')" data-dir="to left">←</button>
+                    <button class="direction-btn" onclick="setDirection('to top left')" data-dir="to top left">↖</button>
+                </div>
+                <div class="angle-input-row">
+                    <input type="range" id="angle-slider" min="0" max="360" value="135" oninput="setAngle(this.value)">
+                    <span class="angle-value" id="angle-value">135°</span>
+                </div>
+            </div>
+
+            <!-- Radial Shape -->
+            <div class="radial-controls" id="radial-controls">
+                <div class="control-section-title">Shape</div>
+                <div class="shape-row">
+                    <button class="shape-btn active" onclick="setShape('ellipse')" data-shape="ellipse">Ellipse</button>
+                    <button class="shape-btn" onclick="setShape('circle')" data-shape="circle">Circle</button>
+                </div>
+            </div>
+
+            <!-- Color Stops -->
+            <div class="control-section">
+                <div class="control-section-title">Color Stops</div>
+                <div class="color-stops-list" id="color-stops-list"></div>
+                <button class="add-stop-btn" onclick="addStop()">+ Add Color Stop</button>
+            </div>
+
+            <!-- Presets -->
+            <div class="control-section">
+                <div class="control-section-title">Presets</div>
+                <div class="presets-grid" id="presets-grid"></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-row">
+                <button class="btn" onclick="randomGradient()">🎲 Random</button>
+                <button class="btn" onclick="reverseStops()">🔄 Reverse</button>
+                <button class="btn btn-primary" onclick="copyCSSCode()">📋 Copy CSS</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom Tip Banner -->
+    <div class="tip-banner" style="margin-bottom: 12px;">
+        <span class="heart">💜</span>
+        <span class="tip-text">
+            <strong>If this free tool saved you time, consider sending a tip!</strong><br>
+            <span class="chains-badge" style="margin-top:4px; display:inline-flex;">
+                <span class="chain-eth">ETH</span><span class="chain-arb">Arbitrum</span><span class="chain-base">Base</span><span class="chain-bsc">BSC</span>
+            </span>
+        </span>
+        <span class="wallet-address-box" onclick="copyWallet(this)" title="Click to copy">
+            0xf3498021B142B1299Ce5eF8D7325eEc26832B2B4
+            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>CSS Gradient Generator — A free developer tool. Nothing leaves your browser.</p>
+        <p style="margin-top: 8px;">Built with ❤️ &nbsp;|&nbsp; <a href="https://github.com/ismailzahid1995/css-gradient-generator" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
+
+</div>
+
+<script>
+    // ── State ──
+    let gradientState = {
+        type: 'linear',
+        angle: 135,
+        direction: null, // null means use angle
+        shape: 'ellipse',
+        stops: [
+            { color: '#667eea', position: 0 },
+            { color: '#764ba2', position: 100 }
+        ]
+    };
+
+    // ── Presets ──
+    const presets = [
+        [{ color: '#667eea', position: 0 }, { color: '#764ba2', position: 100 }],
+        [{ color: '#f093fb', position: 0 }, { color: '#f5576c', position: 100 }],
+        [{ color: '#4facfe', position: 0 }, { color: '#00f2fe', position: 100 }],
+        [{ color: '#43e97b', position: 0 }, { color: '#38f9d7', position: 100 }],
+        [{ color: '#fa709a', position: 0 }, { color: '#fee140', position: 100 }],
+        [{ color: '#a18cd1', position: 0 }, { color: '#fbc2eb', position: 100 }],
+        [{ color: '#ffecd2', position: 0 }, { color: '#fcb69f', position: 100 }],
+        [{ color: '#ff9a9e', position: 0 }, { color: '#fecfef', position: 100 }],
+        [{ color: '#0c0c1d', position: 0 }, { color: '#1a1a3e', position: 50 }, { color: '#3b1d6e', position: 100 }],
+        [{ color: '#ff6b6b', position: 0 }, { color: '#feca57', position: 33 }, { color: '#48dbfb', position: 66 }, { color: '#ff9ff3', position: 100 }],
+        [{ color: '#0f0c29', position: 0 }, { color: '#302b63', position: 50 }, { color: '#24243e', position: 100 }],
+        [{ color: '#11998e', position: 0 }, { color: '#38ef7d', position: 100 }],
+        [{ color: '#fc5c7d', position: 0 }, { color: '#6a82fb', position: 100 }],
+        [{ color: '#ee0979', position: 0 }, { color: '#ff6a00', position: 100 }],
+        [{ color: '#f12711', position: 0 }, { color: '#f5af19', position: 100 }],
+    ];
+
+    // ── Init ──
+    function init() {
+        renderPresets();
+        renderStops();
+        updateGradient();
+        setDirectionActive();
+    }
+
+    // ── Set gradient type ──
+    function setType(type) {
+        gradientState.type = type;
+        document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector(`.type-tab[onclick="setType('${type}')"]`).classList.add('active');
+
+        document.getElementById('linear-controls').style.display = type === 'linear' ? '' : 'none';
+        document.getElementById('radial-controls').classList.toggle('visible', type === 'radial');
+
+        updateGradient();
+    }
+
+    // ── Set direction ──
+    function setDirection(dir) {
+        gradientState.direction = dir;
+        // Map direction to approximate angle
+        const dirAngles = {
+            'to top': 0, 'to top right': 45, 'to right': 90, 'to bottom right': 135,
+            'to bottom': 180, 'to bottom left': 225, 'to left': 270, 'to top left': 315
+        };
+        gradientState.angle = dirAngles[dir] ?? 135;
+        document.getElementById('angle-slider').value = gradientState.angle;
+        document.getElementById('angle-value').textContent = gradientState.angle + '°';
+        setDirectionActive();
+        updateGradient();
+    }
+
+    function setDirectionActive() {
+        document.querySelectorAll('.direction-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.dir === gradientState.direction);
+        });
+    }
+
+    // ── Set angle ──
+    function setAngle(val) {
+        gradientState.angle = parseInt(val);
+        gradientState.direction = null;
+        document.getElementById('angle-value').textContent = val + '°';
+        setDirectionActive();
+        updateGradient();
+    }
+
+    // ── Set radial shape ──
+    function setShape(shape) {
+        gradientState.shape = shape;
+        document.querySelectorAll('.shape-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.shape === shape);
+        });
+        updateGradient();
+    }
+
+    // ── Render color stops ──
+    function renderStops() {
+        const list = document.getElementById('color-stops-list');
+        list.innerHTML = '';
+        const canRemove = gradientState.stops.length > 2;
+
+        gradientState.stops.forEach((stop, i) => {
+            const row = document.createElement('div');
+            row.className = 'color-stop-row';
+            row.innerHTML = `
+                <div class="color-swatch" style="background: ${stop.color}">
+                    <input type="color" value="${stop.color}" onchange="updateStopColor(${i}, this.value)" oninput="updateStopColor(${i}, this.value)">
+                </div>
+                <input class="color-hex" type="text" value="${stop.color}" onchange="updateStopHex(${i}, this.value)" spellcheck="false">
+                <div class="stop-position">
+                    <input type="number" min="0" max="100" value="${stop.position}" onchange="updateStopPos(${i}, this.value)" oninput="updateStopPos(${i}, this.value)">
+                    <span>%</span>
+                </div>
+                ${canRemove ? `<button class="remove-stop" onclick="removeStop(${i})">×</button>` : ''}
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function updateStopColor(i, color) {
+        gradientState.stops[i].color = color;
+        renderStops();
+        updateGradient();
+    }
+
+    function updateStopHex(i, val) {
+        if (/^#[0-9a-fA-F]{6}$/.test(val) || /^#[0-9a-fA-F]{3}$/.test(val)) {
+            gradientState.stops[i].color = val;
+            renderStops();
+            updateGradient();
+        }
+    }
+
+    function updateStopPos(i, val) {
+        gradientState.stops[i].position = Math.max(0, Math.min(100, parseInt(val) || 0));
+        updateGradient();
+    }
+
+    function addStop() {
+        const lastColor = gradientState.stops[gradientState.stops.length - 1];
+        const newPos = Math.min(100, lastColor.position + Math.floor(100 / (gradientState.stops.length + 1)));
+        gradientState.stops.push({
+            color: randomColor(),
+            position: newPos
+        });
+        renderStops();
+        updateGradient();
+    }
+
+    function removeStop(i) {
+        if (gradientState.stops.length <= 2) return;
+        gradientState.stops.splice(i, 1);
+        renderStops();
+        updateGradient();
+    }
+
+    // ── Update gradient ──
+    function updateGradient() {
+        const css = buildGradientCSS();
+        const preview = document.getElementById('gradient-preview');
+        const bar = document.getElementById('gradient-bar');
+
+        preview.style.background = css;
+
+        // Bar always linear left-to-right
+        const barStops = gradientState.stops.map(s => `${s.color} ${s.position}%`).join(', ');
+        bar.style.background = `linear-gradient(to right, ${barStops})`;
+
+        // Update code output
+        const codeEl = document.getElementById('css-code');
+        codeEl.innerHTML = `<span class="css-prop">background</span>: <span class="css-val">${escapeHtml(css)}</span>;`;
+    }
+
+    function buildGradientCSS() {
+        const stops = gradientState.stops.map(s => `${s.color} ${s.position}%`).join(', ');
+
+        if (gradientState.type === 'linear') {
+            const dir = gradientState.direction || `${gradientState.angle}deg`;
+            return `linear-gradient(${dir}, ${stops})`;
+        } else if (gradientState.type === 'radial') {
+            return `radial-gradient(${gradientState.shape} at center, ${stops})`;
+        } else {
+            return `conic-gradient(from ${gradientState.angle}deg at center, ${stops})`;
+        }
+    }
+
+    // ── Presets ──
+    function renderPresets() {
+        const grid = document.getElementById('presets-grid');
+        grid.innerHTML = '';
+        presets.forEach((stops, i) => {
+            const swatch = document.createElement('div');
+            swatch.className = 'preset-swatch';
+            const stopsCSS = stops.map(s => `${s.color} ${s.position}%`).join(', ');
+            swatch.style.background = `linear-gradient(135deg, ${stopsCSS})`;
+            swatch.onclick = () => {
+                gradientState.stops = JSON.parse(JSON.stringify(stops));
+                renderStops();
+                updateGradient();
+            };
+            grid.appendChild(swatch);
+        });
+    }
+
+    // ── Random ──
+    function randomGradient() {
+        const numStops = 2 + Math.floor(Math.random() * 2);
+        gradientState.stops = [];
+        for (let i = 0; i < numStops; i++) {
+            gradientState.stops.push({
+                color: randomColor(),
+                position: Math.round((i / (numStops - 1)) * 100)
+            });
+        }
+        gradientState.angle = Math.floor(Math.random() * 360);
+        document.getElementById('angle-slider').value = gradientState.angle;
+        document.getElementById('angle-value').textContent = gradientState.angle + '°';
+        gradientState.direction = null;
+        setDirectionActive();
+        renderStops();
+        updateGradient();
+    }
+
+    function randomColor() {
+        return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    }
+
+    // ── Reverse ──
+    function reverseStops() {
+        gradientState.stops.forEach(s => s.position = 100 - s.position);
+        gradientState.stops.reverse();
+        renderStops();
+        updateGradient();
+    }
+
+    // ── Copy CSS ──
+    function copyCSSCode() {
+        const css = `background: ${buildGradientCSS()};`;
+        navigator.clipboard.writeText(css).then(() => {
+            const btn = document.getElementById('copy-css-btn');
+            btn.classList.add('copied');
+            btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy CSS`;
+            }, 2000);
+        });
+    }
+
+    // ── Copy wallet ──
+    function copyWallet(el) {
+        const addr = '0xf3498021B142B1299Ce5eF8D7325eEc26832B2B4';
+        navigator.clipboard.writeText(addr).then(() => {
+            const original = el.innerHTML;
+            el.style.borderColor = 'var(--accent-green)';
+            el.innerHTML = '✓ Copied to clipboard!';
+            setTimeout(() => { el.innerHTML = original; el.style.borderColor = ''; }, 2000);
+        });
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+    }
+
+    // ── Init ──
+    init();
+</script>
+
+</body>
+</html>
